@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import type { BoardType } from '../hooks/useConnectFour';
+import type { BoardType } from './useConnectFour';
 
 interface GameBoardProps {
   board: BoardType;

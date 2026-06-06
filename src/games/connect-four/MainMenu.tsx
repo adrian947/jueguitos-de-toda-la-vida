@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import type { GameModeType, DifficultyType } from '../hooks/useConnectFour';
+import type { GameModeType, DifficultyType } from './useConnectFour';
 import { RulesModal } from './RulesModal';
 
 interface MainMenuProps {
   onStartGame: (mode: GameModeType, difficulty: DifficultyType) => void;
+  onBackToArcade: () => void;
 }
 
-export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame }) => {
+export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame, onBackToArcade }) => {
   const [showRules, setShowRules] = useState(false);
   const [difficulty, setDifficulty] = useState<DifficultyType>('hard');
 
@@ -84,12 +85,21 @@ export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame }) => {
           </button>
 
           {/* Rules Button */}
-          <button 
+          <button
             className="menu-btn secondary-btn rules-btn"
             onClick={() => setShowRules(true)}
           >
             <span className="icon">📖</span>
             GAME RULES
+          </button>
+
+          {/* Back to Arcade Portal */}
+          <button
+            className="menu-btn secondary-btn"
+            onClick={onBackToArcade}
+          >
+            <span className="icon">◀</span>
+            BACK TO ARCADE
           </button>
         </div>
       </div>

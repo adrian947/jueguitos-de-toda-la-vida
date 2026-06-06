@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { sound } from '../components/SoundManager';
+import { sound } from '../../components/SoundManager';
 
 export type BoardType = (number | null)[][];
 export type GameModeType = 'menu' | 'pvp' | 'pve';

@@ -39,6 +39,18 @@
   padding: 0;
 }
 
+/* Hide all scrollbars (content stays scrollable) */
+* {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE / old Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari, Edge, Opera */
+  width: 0;
+  height: 0;
+}
+
 body {
   font-family: var(--font-sans);
   background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
@@ -54,11 +66,12 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   min-height: 100svh;
   padding: 20px;
   position: relative;
+  overflow-x: hidden;
 }
 
 /* Premium Background Glow Effect */
@@ -301,10 +314,12 @@ body {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  z-index: 100;
+  z-index: 1000;
+  overflow-y: auto;
   animation: fadeIn 0.2s ease forwards;
 }
 
@@ -1447,6 +1462,7 @@ button {
 .arcade-footer {
   font-size: 12px;
   color: var(--color-text-secondary);
+  padding-bottom: 8px;
   opacity: 0.6;
   text-align: center;
   margin-top: 10px;
@@ -1861,6 +1877,7 @@ button {
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: hidden;
 }
 
 .rps-select-grid {
@@ -2095,11 +2112,24 @@ button {
   .memory-scoreboards {
     grid-template-columns: repeat(2, 1fr) !important;
   }
+
+  /* Center orphaned last card when player count is odd (3 players) */
+  .memory-scoreboards > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 50%;
+    margin: 0 auto;
+    width: 100%;
+  }
 }
 
 /* --- Phablet (≤768px) --- */
 @media (max-width: 768px) {
-  /* RPS reveal: vertical stack */
+  /* Reduce layout gaps for smaller screens */
+  .game-layout-container { gap: 18px; }
+  .game-header-row { margin-bottom: 16px; }
+  .status-footer-panel { margin-top: 12px; }
+
+  /* RPS reveal: vertical stack (overridden back to row at ≤520px) */
   .rps-reveal-columns { flex-direction: column; gap: 24px; }
   .reveal-column:nth-child(3) { order: 2; }
   .reveal-result-panel { order: 3; }
@@ -2127,9 +2157,13 @@ button {
   .btn-content .title { font-size: 14px; }
   .btn-content .desc { font-size: 11px; }
 
-  /* Game layout */
-  .game-layout-container { gap: 14px; }
-  .game-header-row { gap: 6px; margin-bottom: 14px; }
+  /* Game layout — compact to reduce scroll on small phones */
+  .game-layout-container { gap: 10px; }
+  .game-header-row { gap: 6px; margin-bottom: 8px; }
+  .game-play-area { gap: 14px; }
+  .status-footer-panel { margin-top: 8px; }
+  .turn-countdown-card { padding: 8px 20px; }
+  .time-number { font-size: 22px; }
 
   /* Ctrl buttons: icon-only (hides text nodes via font-size: 0) */
   .ctrl-btn { padding: 10px 12px; font-size: 0; gap: 0; }
@@ -2137,19 +2171,37 @@ button {
 
   /* Scoreboards */
   .scoreboards-wrapper { gap: 6px; }
+  .score-card { padding: 8px 12px; }
+  .player-score { font-size: 20px; }
 
   /* Victory banner compact */
   .victory-banner-card { padding: 14px 16px; gap: 10px; }
   .victory-title { font-size: 20px; }
 
   /* Modals */
+  .modal-overlay { padding: 16px; }
   .modal-container {
-    max-width: calc(100vw - 20px);
-    padding: 24px 16px;
+    max-height: 85svh;
+    overflow-y: auto;
+    padding: 22px 16px;
     border-radius: 20px;
   }
-  .modal-overlay { padding: 10px; }
-  .pause-modal { padding: 28px 16px; }
+  .pause-modal {
+    max-width: 100%;
+    padding: 22px 16px;
+  }
+  .pause-modal h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+  }
+  .pause-menu-buttons { gap: 10px; }
+  .menu-btn {
+    padding: 13px 18px;
+    font-size: 14px;
+    border-radius: 14px;
+    gap: 10px;
+  }
 
   /* Arcade dashboard */
   .arcade-dashboard-container { gap: 18px; }
@@ -2163,8 +2215,10 @@ button {
   .card-description { font-size: 13px; }
   .tag-pill { font-size: 10px; padding: 3px 8px; }
 
-  /* Connect Four */
-  .board-outer-container { max-width: 100%; }
+  /* Connect Four — reduce hover zone and gaps */
+  .board-outer-container { max-width: 100%; gap: 8px; }
+  .hover-indicator-area { height: 28px; }
+  .hover-disc { height: 28px; }
 
   /* TicTacToe */
   .ttt-board-container { max-width: 300px; padding: 8px; border-radius: 16px; }
@@ -2180,24 +2234,34 @@ button {
   .size-36 .card-token-value { font-size: 13px; }
 
   /* RPS */
-  .rps-score-banner { padding: 10px 14px; }
+  .rps-score-banner { padding: 10px 14px; margin-bottom: 0; }
   .rps-score-card { padding: 6px 16px; }
   .score-value { font-size: 24px; }
-  .rps-play-canvas { min-height: 300px; }
+  .rps-play-canvas { min-height: 280px; }
   .rps-select-grid { max-width: 260px; }
   .rps-token-btn { width: 80px; height: 80px; }
-  .token-wrapper { width: 140px; height: 140px; }
-  .rps-token-btn.active-reveal { width: 110px; height: 110px; }
-  .cpu-token-placeholder { width: 90px; height: 90px; }
-  .result-text { font-size: 28px; }
+  .token-wrapper { width: 130px; height: 130px; }
+  .rps-token-btn.active-reveal { width: 100px; height: 100px; }
+  .cpu-token-placeholder { width: 85px; height: 85px; }
+  .result-text { font-size: 26px; }
   .winner-ripple::before {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
     box-shadow:
-      0 0 0 20px rgba(255, 255, 255, 0.02),
-      0 0 0 40px rgba(255, 255, 255, 0.015),
-      0 0 0 60px rgba(255, 255, 255, 0.008);
+      0 0 0 16px rgba(255, 255, 255, 0.02),
+      0 0 0 32px rgba(255, 255, 255, 0.015),
+      0 0 0 50px rgba(255, 255, 255, 0.008);
   }
+
+  /* Reveal: row layout on mobile so player+house sit side-by-side (saves ~200px vs column) */
+  .rps-reveal-columns {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .reveal-column { gap: 10px; flex: 0 0 auto; }
+  .reveal-result-panel { order: 3; width: 100%; align-items: center; }
 }
 
 /* --- Small phones (≤390px) --- */
@@ -2206,22 +2270,37 @@ button {
 
   .ctrl-btn { padding: 8px 10px; }
 
+  .game-layout-container { gap: 8px; }
+  .game-header-row { margin-bottom: 6px; }
+  .status-footer-panel { margin-top: 6px; }
+  .turn-countdown-card { padding: 6px 16px; }
+  .time-number { font-size: 20px; }
+  .hover-indicator-area { height: 22px; }
+  .hover-disc { height: 22px; }
+  .board-outer-container { gap: 6px; }
+
+  .pause-modal h2 { font-size: 20px; margin-bottom: 14px; }
+  .pause-menu-buttons { gap: 8px; }
+  .menu-btn { padding: 11px 14px; font-size: 13px; }
+
   .header-branding h1 { font-size: 19px; }
   .header-branding .subtitle { display: none; }
   .arcade-cabinet-svg { width: 30px; height: 30px; }
 
   .scoreboards-wrapper { gap: 4px; }
-  .score-card { padding: 8px 10px; }
-  .player-score { font-size: 20px; }
+  .score-card { padding: 6px 10px; }
+  .player-score { font-size: 18px; }
 
   .ttt-board-container { max-width: 280px; }
 
-  .rps-play-canvas { min-height: 260px; }
+  .rps-play-canvas { min-height: 240px; }
   .rps-select-grid { max-width: 240px; }
   .rps-token-btn { width: 70px; height: 70px; }
-  .rps-token-btn.active-reveal { width: 95px; height: 95px; }
-  .token-wrapper { width: 120px; height: 120px; }
+  .rps-token-btn.active-reveal { width: 90px; height: 90px; }
+  .token-wrapper { width: 110px; height: 110px; }
   .cpu-token-placeholder { width: 75px; height: 75px; }
+  .reveal-column { gap: 8px; }
+  .result-text { font-size: 22px; }
 
   .memory-grid-wrapper.size-16 { max-width: 280px; }
   .memory-grid-wrapper.size-36 { max-width: 310px; }
