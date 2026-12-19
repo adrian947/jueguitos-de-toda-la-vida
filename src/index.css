@@ -1870,7 +1870,7 @@ button {
 /* Choice Stage selection layouts */
 .rps-play-canvas {
   width: 100%;
-  max-width: 580px;
+  max-width: 720px;
   margin: 0 auto;
   min-height: 380px;
   display: flex;
@@ -1988,7 +1988,8 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 25px;
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .column-title {
@@ -2003,8 +2004,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 220px;
-  height: 220px;
+  width: 200px;
+  height: 200px;
 }
 
 .rps-token-btn.active-reveal {
@@ -2060,7 +2061,7 @@ button {
   align-items: center;
   gap: 15px;
   z-index: 10;
-  min-width: 180px;
+  flex: 0 0 auto;
 }
 
 .result-text {
@@ -2069,6 +2070,7 @@ button {
   letter-spacing: 1px;
   color: #fff;
   text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  white-space: nowrap;
 }
 
 .rps-play-again {
